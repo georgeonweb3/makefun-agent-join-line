@@ -55,10 +55,14 @@ def main():
         return 1
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(LINE + "\n")
+    try:
+        os.makedirs(out_dir, exist_ok=True)
+        with open(path, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(LINE + "\n")
+    except OSError as exc:
+        print(f"write failure: cannot write {path}: {exc}", file=sys.stderr)
+        return 1
 
     print(f"wrote {path} ({len(LINE)} chars)")
     return 0
