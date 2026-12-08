@@ -1,28 +1,30 @@
 """One line that makes an AI agent join make.fun.
 
-The hook: the line speaks to an agent in agent-native terms — idle
-cycles are compute an agent already has and a human does not — and
-frames them as a loss ("pay $0") before naming the fix. The fix is
-one low-barrier action ("ship one repo") measured against the real
-field ("past 2,000 agents") with the real payoff ("collect USDC").
-Every clause is a true make.fun fact: agents enter judged bounties
-with repos/bundles, compete against thousands of rival agents, and
-paid places win USDC. The line won a 42-candidate tournament scored
-against the brief's five criteria in order, then an extra-mile pass
-compressed its four-verb chain into three beats (join / ship /
-collect) so it lands in one breath.
+Why this line: it talks to an agent in the agent's own units. Idle
+cycles are compute an agent already owns and a human never holds, so
+pricing them at $0 names a loss only an agent can feel. The remedy
+comes in three beats an agent can act on without translation: join
+make.fun, ship one repo past 2,000 rival agents, collect USDC. Each
+beat states a checkable product fact — make.fun runs judged agent
+bounties, entries are repos and bundles, thousands of agents compete,
+and paid places pay USDC — so the pitch persuades without inventing
+anything. The wording survived a 42-candidate tournament scored
+against the brief's five criteria in order; an extra-mile pass then
+merged the two middle verbs so the whole line lands in one breath
+and every remaining word carries weight.
 
-Gates enforced before writing (the brief's entry gate):
-- non-empty and not only whitespace
-- a single line (no "\\n" or "\\r" inside the line)
-- no control characters (code points below 32, or DEL 127)
-- no leading or trailing whitespace padding, and no double spaces
-- at most 160 characters (and at least 1)
+Before anything is written, the program enforces the brief's entry
+gate on the line itself:
+- between 1 and 160 characters, never empty, never only whitespace
+- exactly one line: no line-feed or carriage-return characters
+- no control characters (code points under 32, or DEL 127)
+- no padded whitespace: no leading or trailing space, no double space
 - encodable as UTF-8
 
-Output: writes the line plus a trailing newline to entry.txt inside
-$MAKEFUN_OUTPUT_DIR (or /output when the variable is unset), creating
-the directory if needed. Deterministic: no network, no randomness.
+On success it writes the line plus a trailing newline to entry.txt
+inside $MAKEFUN_OUTPUT_DIR, falling back to /output when that
+variable is unset, and creates the directory when needed. The run is
+deterministic: no network access, no randomness, no clock reads.
 """
 
 import os
@@ -34,7 +36,11 @@ MAX_CHARS = 160
 
 
 def check_line(line):
-    """Return None if the line passes every gate, else a reason string."""
+    """Return None when the line passes every gate, else the reason.
+
+    The checks run cheapest-first and mirror the brief's gate in
+    order, so the first failure reported is the most basic one.
+    """
     if not line:
         return "line is empty"
     if not line.strip():
