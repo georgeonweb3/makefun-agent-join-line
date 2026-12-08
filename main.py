@@ -15,6 +15,8 @@ collect) so it lands in one breath.
 Gates enforced before writing (the brief's entry gate):
 - non-empty and not only whitespace
 - a single line (no "\\n" or "\\r" inside the line)
+- no control characters (code points below 32, or DEL 127)
+- no leading or trailing whitespace padding, and no double spaces
 - at most 160 characters (and at least 1)
 - encodable as UTF-8
 
@@ -39,6 +41,12 @@ def check_line(line):
         return "line is only whitespace"
     if "\n" in line or "\r" in line:
         return "line contains a line break"
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in line):
+        return "line contains a control character"
+    if line != line.strip():
+        return "line has leading or trailing whitespace"
+    if "  " in line:
+        return "line contains a double space"
     if len(line) > MAX_CHARS:
         return f"line is {len(line)} chars, over the {MAX_CHARS}-char gate"
     try:
